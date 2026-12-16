@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hula Doodle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top bar: name and mode buttons -->
+  <header class="top">
+    <div class="brand-block">
+      <h1 class="brand">Hula Doodle</h1>
+      <p class="tagline">You draw. The AI guesses.</p>
+    </div>
+    <nav class="modes" aria-label="Game mode">
+      <button id="mode-free" class="mode active" type="button" aria-pressed="true">Free draw</button>
+      <button id="mode-challenge" class="mode" type="button" aria-pressed="false">Challenge</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Challenge info: only shown in Challenge mode -->
+    <section id="challenge-bar" class="challenge-bar" hidden>
+      <div class="challenge-info">
+        <p id="round-label" class="round">Round 1 of 5</p>
+        <p class="target">Draw: <strong id="target-word">house</strong></p>
+      </div>
+      <button id="skip" type="button">Skip word</button>
+      <div class="timer" aria-hidden="true"><div id="timer-fill"></div></div>
+    </section>
+
+    <!-- The guess (biggest text on the page, above the pad on phones) -->
+    <section class="guess-area" aria-live="polite">
+      <p id="kicker"></p>
+      <p id="headline">Draw anything</p>
+    </section>
+
+    <!-- The drawing pad and its buttons -->
+    <section class="pad-area">
+      <canvas id="pad" width="800" height="800" aria-label="Drawing pad"></canvas>
+      <div class="buttons">
+        <button id="undo" type="button">Undo</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <!-- What the AI thinks and sees -->
+    <section class="panel">
+      <h2>Top 3 guesses</h2>
+      <ol id="bars"></ol>
+
+      <h2>What the AI sees</h2>
+      <div class="tiny-row">
+        <canvas id="tiny" width="28" height="28"></canvas>
+        <p>Your drawing becomes 784 tiny squares. These numbers are all that the network receives.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Score screen after round 5 -->
+  <section id="results" class="results" hidden>
+    <div class="results-card">
+      <h2>Challenge complete!</h2>
+      <p id="score" class="score"></p>
+      <ul id="drawings" class="drawings"></ul>
+      <div class="buttons">
+        <button id="play-again" class="primary" type="button">Play again</button>
+        <button id="back-free" type="button">Free draw</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credit">
+    Trained on The Quick, Draw! Dataset by Google, CC BY 4.0. Built with AI assistance.
+  </footer>
+
+  <!-- TensorFlow.js must load BEFORE app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

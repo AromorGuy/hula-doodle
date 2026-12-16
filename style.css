@@ -1,0 +1,281 @@
+/* Hula Doodle colors */
+:root {
+  --red: #B5121B;
+  --gold: #F2B31C;
+  --dark: #2B1416;
+  --cream: #FFFBF3;
+  --sand: #F3E3C8;
+}
+
+* { box-sizing: border-box; }
+
+/* Anything with the "hidden" attribute is really hidden */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--red);
+  color: var(--cream);
+}
+
+/* ---------- Header ---------- */
+.top {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { margin: 0; font-size: 1.1rem; }
+.tagline { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.85; }
+.modes { display: flex; gap: 8px; }
+
+/* ---------- Phone layout (default): everything stacked ---------- */
+.layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+/* ---------- Buttons (at least 44 px high for fingers) ---------- */
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: rgba(255, 251, 243, 0.15); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.mode.active,
+.mode.active:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--dark);
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Challenge bar ---------- */
+.challenge-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background: var(--dark);
+  border-radius: 12px;
+}
+.challenge-info p { margin: 0; }
+.round { font-size: 0.85rem; opacity: 0.8; }
+.target { font-size: 1.3rem; }
+.target strong { color: var(--gold); }
+
+.timer {
+  flex-basis: 100%;
+  height: 10px;
+  background: rgba(255, 251, 243, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+#timer-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 5px;
+}
+#timer-fill.hurry { background: #FF8A80; }
+
+/* ---------- The guess: the largest text on the page ---------- */
+#kicker {
+  margin: 0 0 2px;
+  min-height: 1.4em;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+#headline {
+  margin: 0;
+  font-size: clamp(2.2rem, 9vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Drawing pad ---------- */
+.pad-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#pad {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: var(--cream);
+  border-radius: 12px;
+  touch-action: none;          /* the page does not scroll while drawing */
+  cursor: crosshair;
+}
+
+/* ---------- Cream info panel ---------- */
+.panel {
+  padding: 16px;
+  background: var(--cream);
+  color: var(--dark);
+  border-radius: 12px;
+}
+.panel h2 { margin: 0 0 8px; font-size: 1rem; }
+
+/* Top 3 bars */
+#bars {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  min-height: 8.5em;
+  align-content: start;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.bar-track {
+  height: 10px;
+  margin-top: 4px;
+  background: var(--sand);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 5px;
+  transition: width 0.15s;
+}
+
+/* The 28 x 28 picture, shown 4 times bigger with sharp squares */
+.tiny-row { display: flex; gap: 12px; align-items: center; }
+.tiny-row p { margin: 0; font-size: 0.9rem; }
+#tiny {
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  image-rendering: pixelated;
+  background: #000;
+  border-radius: 4px;
+}
+
+/* ---------- Score screen ---------- */
+.results {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(43, 20, 22, 0.75);
+}
+.results-card {
+  width: min(640px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px;
+  background: var(--cream);
+  color: var(--dark);
+  border-radius: 16px;
+}
+.results-card h2 { margin: 0 0 4px; }
+.score {
+  margin: 0 0 16px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--red);
+}
+.results-card button {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+.results-card button:hover:not(:disabled) { background: rgba(43, 20, 22, 0.08); }
+.results-card button.primary,
+.results-card button.primary:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--cream);
+}
+
+.drawings {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+.drawings li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  text-align: center;
+}
+.drawings img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 2px solid var(--sand);
+  border-radius: 8px;
+}
+.won { color: #1B7F3B; }
+.lost { color: var(--red); }
+
+/* ---------- Footer credit ---------- */
+.credit {
+  padding: 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+/* ---------- Laptop layout: pad on the left, panel on the right ---------- */
+@media (min-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "challenge challenge"
+      "guess     guess"
+      "pad       panel";
+    align-items: start;
+  }
+  .challenge-bar { grid-area: challenge; }
+  .guess-area    { grid-area: guess; }
+  .pad-area      { grid-area: pad; }
+  .panel         { grid-area: panel; }
+}
